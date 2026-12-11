@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omarmoataz12.github.io/Fishing-Egypt/sitemap.xml
