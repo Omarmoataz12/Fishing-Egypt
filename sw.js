@@ -1,10 +1,11 @@
 /* صيد مصر — service worker
    بيخزن الموقع كامل على الجهاز عشان يفتح من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة تحت عشان التحديث يوصل للناس. */
-const CACHE = 'samak-misr-v1';
+const CACHE = 'samak-misr-v2';
 const ASSETS = [
   './',
   'index.html',
+  'download.html',
   'style.css',
   'app.js',
   'fishid.js',
@@ -37,6 +38,22 @@ self.addEventListener('fetch', (event) => {
 
   // طلبات التعرف على السمكة بتروح للـ API مباشرة، مفيش تخزين
   if (url.origin !== self.location.origin) return;
+
+  // ملف التطبيق: الكاش الأول، وبعد أول تحميل بيبقى متاح من غير نت
+  if (/\.apk$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.match(req).then((cached) =>
+        cached || fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+      )
+    );
+    return;
+  }
 
   // صفحات: نجرب الشبكة الأول ونرجع للكاش لو النت وقع
   if (req.mode === 'navigate') {
