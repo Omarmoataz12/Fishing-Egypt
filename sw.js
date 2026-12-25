@@ -1,7 +1,7 @@
 /* صيد مصر — service worker
    بيخزن الموقع كامل على الجهاز عشان يفتح من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة تحت عشان التحديث يوصل للناس. */
-const CACHE = 'samak-misr-v2';
+const CACHE = 'samak-misr-v3';
 const ASSETS = [
   './',
   'index.html',
@@ -85,3 +85,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
