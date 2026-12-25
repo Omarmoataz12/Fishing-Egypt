@@ -8,7 +8,7 @@ const FISH_DATA = [
   {
     ar: 'بلطي', en: 'Nile tilapia', latin: 'Oreochromis niloticus',
     hab: ['nile', 'lake'], shape: 'deep', color: ['silver', 'striped-v'], marks: ['long-dorsal'], size: 'm',
-    season: 'طوال السنة', price: '68–74 ج/كجم (متوسط وممتاز)',
+    season: 'طوال السنة', price: '69–77 ج/كجم (متوسط وممتاز)',
     facts: ['أشهر سمكة في البيوت المصرية، وبتتقلي وبتتشوي على الفحم.', 'زعانفها الظهرية طويلة وممدودة لآخر الجسم.', 'فيها شوك كتير، وأحسن أكلها مقلي ومقرمش.']
   },
   {
@@ -20,7 +20,7 @@ const FISH_DATA = [
   {
     ar: 'قشر بياض', en: 'Nile perch', latin: 'Lates niloticus',
     hab: ['nile', 'lake'], shape: 'long', color: ['silver'], marks: ['spines'], size: 'l',
-    season: 'طوال السنة (بحيرة ناصر)', price: '225–325 ج/كجم',
+    season: 'طوال السنة (بحيرة ناصر)', price: '200–360 ج/كجم',
     facts: ['أكبر سمكة في النيل، وبتتطلع من بحيرة ناصر بأحجام ضخمة.', 'لحمه أبيض سميك وشوكه قليل، وده اللي بيخليه أحسن اختيار للفيليه.', 'من أغلى أسماك المياه العذبة في مصر.']
   },
   {
@@ -225,3 +225,4 @@ const FISH_QUESTIONS = [
     ]
   }
 ];
+
